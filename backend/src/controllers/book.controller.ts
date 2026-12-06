@@ -17,12 +17,17 @@ export class BookController {
     }
 
     @Get('title/:title') // example: /books/title/{book title}
-    async findBreed(@Param('title') title: string) {
+    async findByTitle(@Param('title') title: string) {
         return this.bookService.findByTitle(title);
     }
 
+    @Get('/author/:author')
+    async findByAuthor(@Param('author') authorName: string) {
+        return this.bookService.findByAuthor(authorName);
+    }
+
     @Get(':isbn') // example: /books/{book isbn}
-    async findById(@Param('isbn', ParseIntPipe) isbn: string) {
+    async findByIsbn(@Param('isbn') isbn: string) {
         return this.bookService.findByIsbn(isbn);
     }
 }

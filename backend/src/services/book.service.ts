@@ -31,6 +31,15 @@ export class BookService {
       );
   }
 
+  findByAuthor(authorName: string): Book[] {
+    return this.books.filter(book => 
+      book.author
+        .normalize()
+        .toLowerCase()
+        .startsWith(authorName.normalize().toLowerCase())
+    );
+  }
+
   findByIsbn(isbn: string): Book | undefined {
     return this.books.find(book => book.isbn === isbn);
   }

@@ -1,32 +1,14 @@
-import { useEffect, useState } from "react";
-import type { Book } from "../types/types";
+import { useNavigate } from "react-router-dom";
 
 function Homepage(){
-    const [books, setBooks] = useState<Book[]>([]);
-
-    useEffect(() => {
-        fetch('http://localhost:3000/books')
-            .then(response => response.json())
-            .then(data => setBooks(
-                data.map((book: Book) => ({
-                    ...book,
-                    release_date: new Date(book.release_date)
-                }))
-            ))
-            .catch(error => console.error(error));
-    }, []);
+    let navigate = useNavigate();
 
     return (
         <div>
-            <h1>My books</h1>
-
-            {books.map(book => (
-                <p key={book.isbn}>
-                    {book.title}: {book.author} - {book.release_date.getFullYear()} 
-                </p>
-            ))}
+            <p>Homepage</p>
+            <button onClick={() => navigate('/books')}>Go to booklist</button>
         </div>
-    );
+    )
 }
 
 export default Homepage;

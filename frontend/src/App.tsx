@@ -1,13 +1,14 @@
+import { Route, Routes } from 'react-router-dom'
 import './App.css'
-import Homepage from './components/Homepage'
+import Booklist from './components/Booklist';
+import Homepage from './components/Homepage';
 
 function App() {
-
   return (
-    <div>
-      <Homepage/>
-    </div>
-    
+    <Routes>
+      <Route path='/' element={<Homepage/>}/>
+      <Route path='/books' element={<Booklist/>}/>
+    </Routes>
   )
 }
 
