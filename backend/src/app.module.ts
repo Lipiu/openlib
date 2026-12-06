@@ -1,8 +1,12 @@
 import { Module } from "@nestjs/common";
-import { DogsModule } from "./modules/dogs.modules.js";
+import { BookModule } from "./modules/book.module.js";
+import { HomeModule } from "./modules/home.module.js";
 
 @Module({
-    imports: [DogsModule],
+    imports: [
+        BookModule,
+        HomeModule,
+    ],
 })
 
 export class AppModule{}
