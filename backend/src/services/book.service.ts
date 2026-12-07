@@ -1,4 +1,4 @@
-import { Body, ForbiddenException, Injectable } from '@nestjs/common';
+import { Body, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Book } from '../models/book.model.js';
 import { NoContentException } from '../exceptions/no-content.exception.js';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -11,36 +11,37 @@ export class BookService {
     private readonly bookRepository: Repository<Book>,
   ){}
 
-  create(book: Book) {
-    this.bookRepository.save(book);
-    return book;
+  create(book: Book): Promise<Book> {
+    return this.bookRepository.save(book);
   }
 
-  remove(book: Book) {
-    return this.bookRepository.delete(book);
+  async remove(isbn: string): Promise<void> {
+    const result = await this.bookRepository.delete({ isbn });
+
+    if(result.affected === 0) {
+      throw new NotFoundException('Book with ISBN: ' + isbn + ' not found.');
+    }
   }
   
-  findAll() {
+  findAll(): Promise<Book[]> {
     return this.bookRepository.find();
   }
 
-  findByTitle(title: string) {
+  findByTitle(title: string): Promise<Book[]> {
     return this.bookRepository.find({
       where: { title: ILike(`%${title}%`)}
     });
   }
 
-  findByAuthor(authorName: string) {
+  findByAuthor(authorName: string): Promise<Book[]> {
     return this.bookRepository.find({
       where: { author: ILike(`%${authorName}%`)}
     });
   }
 
-  async findByIsbn(isbn: string) {
-    const book = await this.bookRepository.findOneBy({ isbn });
-    if(!book) {
-      throw new NoContentException();
-    }
-    return book;
+  async findByIsbn(isbn: string): Promise<Book[]> {
+    return this.bookRepository.find({
+      where: { isbn: ILike(`%${isbn}%`)}
+    });
   }
 }

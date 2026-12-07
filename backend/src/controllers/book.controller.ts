@@ -1,4 +1,4 @@
-import { Body, Controller, ForbiddenException, Get, HttpException, HttpStatus, Param, ParseIntPipe, Post, Req } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Delete, ForbiddenException, Get, HttpCode, HttpException, HttpStatus, Param, ParseIntPipe, Post, Query, Req } from "@nestjs/common";
 import { BookService } from "../services/book.service.js";
 import { Book } from "../models/book.model.js";
 
@@ -9,6 +9,12 @@ export class BookController {
     @Post()
     async create(@Body() book: Book) {
         return this.bookService.create(book);
+    }
+
+    @Delete(':isbn')
+    @HttpCode(204)
+    remove(@Param('isbn') isbn: string) {
+        return this.bookService.remove(isbn);
     }
 
     @Get()

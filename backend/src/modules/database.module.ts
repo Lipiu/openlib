@@ -1,6 +1,5 @@
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { Book } from "../models/book.model.js";
 import { ConfigService } from "@nestjs/config";
 
 @Module({
