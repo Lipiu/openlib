@@ -1,0 +1,59 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: var(--w) solid var(--line);
+}
+
+.toolbar h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: var(--w) solid var(--line);
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-bottom: var(--w) solid var(--line);
+}
+
+.book .index {
+  font-weight: 700;
+}
+
+.book .title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.book .author,
+.book .isbn {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.book .year {
+  padding: 0.2rem 0.6rem;
+  border: var(--w) solid var(--line);
+  font-weight: 600;
+}

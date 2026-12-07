@@ -1,0 +1,17 @@
+.home {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2rem;
+}
+
+.home .frame {
+  padding: 3rem 4rem;
+  border: var(--w) solid var(--line);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
