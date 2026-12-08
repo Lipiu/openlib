@@ -31,8 +31,6 @@ openlib/
 └── frontend/       # React app
 ```
 
-> Adjust the folder names above if your project uses different ones.
-
 ## Getting started
 
 ### Prerequisites
@@ -65,8 +63,6 @@ DB_USER=postgres
 DB_PASSWORD=your_password
 DB_NAME=openlib
 ```
-
-> Use the variable names your backend actually reads.
 
 Start the server:
 
