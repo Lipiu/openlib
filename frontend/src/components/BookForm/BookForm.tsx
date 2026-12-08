@@ -102,26 +102,30 @@ function BookForm({onBookCreated}: AddBookFormProps) {
             <input
                 className="full"
                 type="text" 
-                placeholder="Title"
-                value={title} onChange={e => setTitle(e.target.value)} />
+                placeholder="Title*"
+                value={title} onChange={e => setTitle(e.target.value)} 
+            />
 
             <input
                 type="text"
-                placeholder="Author"
-                value={author} onChange={e => setAuthor(e.target.value)} />
+                placeholder="Author*"
+                value={author} onChange={e => setAuthor(e.target.value)} 
+            />
 
             <input
                 type="text"
-                placeholder="ISBN"
-                value={isbn} onChange={e => setIsbn(e.target.value)} />
+                placeholder="ISBN*"
+                value={isbn} onChange={e => setIsbn(e.target.value)} 
+            />
 
             <input
                 className="full" type="date"
-                value={releaseDate} onChange={e => setReleaseDate(e.target.value)} />
+                value={releaseDate} onChange={e => setReleaseDate(e.target.value)} 
+            />
 
             <div className="buttons">
                 <button onClick={addBook}>+ Add book</button>
-                <button onClick={deleteBook}>Delete book</button>
+                <button onClick={deleteBook}>- Delete book</button>
             </div>
         </div>
     );
