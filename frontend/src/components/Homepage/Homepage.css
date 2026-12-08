@@ -1,17 +1,83 @@
 .home {
+  --parchment: #ece2c8;
+  --paper: #f6efdc;
+  --ink: #2b2623;
+  --teal: #2a7f7a;
+  --teal-dark: #19524f;
+  --gold: #e3b95a;
+
   min-height: 100vh;
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 2rem;
+  gap: 2.5rem;
+  background: var(--parchment);
+  color: var(--ink);
 }
 
 .home .frame {
-  padding: 3rem 4rem;
+  position: relative;
+  padding: 3rem 4rem 3.2rem;
   border: var(--w) solid var(--line);
-  font-size: 1.5rem;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--gold);
+  font-size: 1.6rem;
   font-weight: 700;
   text-align: center;
   letter-spacing: 0.3em;
   text-transform: uppercase;
+}
+
+.home .frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Gold rule under the name */
+.home .frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  width: 36px;
+  border-top: 2px solid var(--gold);
+  transform: translateX(-50%);
+}
+
+.home button {
+  padding: 0.7rem 1.4rem;
+  border: var(--w) solid var(--line);
+  border-radius: 3px;
+  background: var(--teal);
+  color: #fff8e7;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.home button:hover {
+  background: var(--teal-dark);
+}
+
+.home button:active {
+  transform: translateY(1px);
+}
+
+.home button:focus-visible {
+  outline: var(--w) dashed var(--line);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .home .frame {
+    padding: 2.2rem 1.8rem 2.6rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+  }
 }
