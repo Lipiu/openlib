@@ -60,8 +60,8 @@ function BookForm({onBookCreated}: AddBookFormProps) {
     };
 
    const deleteBook = async (): Promise<void> => {
-        if(!isbn) {
-            setError("Enter the ISBN of the book to delete!");
+        const isbnToDelete = window.prompt('Enter ISBN of the book you want to delete: ');
+        if(!isbnToDelete || !isbnToDelete.trim()){
             return;
         }
         if(!window.confirm('Delete book with ISBN ' + isbn + '?')) {
@@ -70,7 +70,7 @@ function BookForm({onBookCreated}: AddBookFormProps) {
         setError('');
 
         try {
-            const response = await fetch('http://localhost:3000/books/' + encodeURIComponent(isbn.trim()),
+            const response = await fetch('http://localhost:3000/books/' + encodeURIComponent(isbnToDelete.trim()),
                 { method: "DELETE" }
             );
 
